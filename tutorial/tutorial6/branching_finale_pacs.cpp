@@ -697,20 +697,15 @@ int main(){
         if (err != cudaSuccess) {
             std::cerr << "Errore CUDA rilevato: " << cudaGetErrorString(err) << "\n";
         }
-        std::cout << "\nSimulazione completata con successo! Premi INVIO per uscire.";
-        std::cin.get();
+        std::cout << "\nSimulazione completata con successo!";
         return 0;
     }
     catch (const std::exception& e) {
         std::cerr << "\n\n[ERRORE CRITICO C++]: " << e.what() << "\n";
-        std::cout << "Premi INVIO per chiudere il terminale...";
-        std::cin.get();
         return 1;
     }
     catch (...) {
         std::cerr << "\n\n[ERRORE CRITICO SCONOSCIUTO (possibile crash GPU/CUDA)]\n";
-        std::cout << "Premi INVIO per chiudere il terminale...";
-        std::cin.get();
         return 1;
     }
 }
